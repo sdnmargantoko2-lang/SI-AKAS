@@ -212,7 +212,22 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
     import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+// Referensi ke status maintenance di database
+const maintenanceRef = ref(db, 'maintenanceMode');
 
+// Cek status secara realtime
+onValue(maintenanceRef, (snapshot) => {
+    const isMaintenance = snapshot.val();
+    const overlay = document.getElementById('maintenance-overlay');
+    
+    if (isMaintenance === true) {
+        overlay.style.display = 'flex'; // Tampilkan layar maintenance
+        document.body.style.overflow = 'hidden'; // Matikan scroll
+    } else {
+        overlay.style.display = 'none'; // Sembunyikan jika normal
+        document.body.style.overflow = 'auto'; // Aktifkan scroll
+    }
+});
     const firebaseConfig = {
         apiKey: "AIzaSyAr2sNTi0aDzb4Sq4XU789sC9Cl5P9jzbw",
         authDomain: "si-akas-cb219.firebaseapp.com",
